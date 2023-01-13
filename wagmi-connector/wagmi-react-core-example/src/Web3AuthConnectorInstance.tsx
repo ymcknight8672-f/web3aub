@@ -20,7 +20,6 @@ export default function Web3AuthConnectorInstance(chains: Chain[]) {
       displayName: chains[0].name,
       tickerName: chains[0].nativeCurrency?.name,
       ticker: chains[0].nativeCurrency?.symbol,
-      blockExplorer: chains[0]?.blockExplorers.default?.url,
     },
   });
 
@@ -61,6 +60,9 @@ export default function Web3AuthConnectorInstance(chains: Chain[]) {
         chains: chains,
         options: {
           web3AuthInstance,
+          loginParams: {
+            loginProvider: 'google',
+          },
         },
       });
 }

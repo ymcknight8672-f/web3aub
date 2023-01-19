@@ -84,16 +84,15 @@ export default class EthereumRpc {
     };
     const txnRequest = await client.generateTransaction(aptosAccount.address(), payload);
     const signedTxn = await client.signTransaction(aptosAccount, txnRequest);
+    console.log(signedTxn)
     const transactionRes = await client.submitTransaction(signedTxn);
-    const hash = await client.waitForTransaction(transactionRes.hash);
-    return hash;
+    await client.waitForTransaction(transactionRes.hash);
+    console.log(transactionRes.hash)
+    return transactionRes.hash;
     } catch (error) {
       return error as string;
     }
 
   }
-
-
-
 
 }

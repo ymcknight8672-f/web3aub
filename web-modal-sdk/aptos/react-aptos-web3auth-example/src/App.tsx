@@ -123,7 +123,7 @@ function App() {
     }
     const rpc = new RPC(provider);
     const receipt = await rpc.sendTransaction();
-    uiConsole(receipt);
+    uiConsole("TxID: "+receipt);
   };
 
 

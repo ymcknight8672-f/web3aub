@@ -25,8 +25,6 @@ class ViewModel: ObservableObject {
             navigationTitle = loggedIn ? "UserInfo" : "SignIn"
         })
     }
-
-    
     
     func loginWithAuth0() {
         Task{
@@ -61,7 +59,6 @@ class ViewModel: ObservableObject {
             }
         }
     }
-    
     
 }
 

@@ -13,7 +13,6 @@ export default class XrplRPC {
       const accounts = await this.provider.request<string[]>({
         method: "xrpl_getAccounts",
       });
-      console.log("accounts", accounts);
       if (accounts) {
         const accInfo = await this.provider.request({
           method: "account_info",
@@ -92,7 +91,7 @@ export default class XrplRPC {
           TransactionType: "Payment",
           Account: accounts[0] as string,
           Amount: xrpToDrops(2),
-          Destination: "rJSsXjsLywTNevqLjeXV6L6AXQexnF2N5u",
+          Destination: "raYzhtCitpdZivyVN2XBj2xvHKSmBjft2n",
         };
         const txSign = await this.provider.request({
           method: "xrpl_submitTransaction",

@@ -20,11 +20,11 @@ Install & Run:
 ```bash
 cd w3a-example
 npm install
-npm run serve
+npm run dev
 # or
 cd w3a-example
 yarn
-yarn serve
+yarn dev
 ```
 
 ## Important Links

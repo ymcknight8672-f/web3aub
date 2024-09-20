@@ -10,7 +10,7 @@ import {
 } from "@solana/web3.js";
 import { CustomChainConfig, IProvider } from "@web3auth/base";
 import { SolanaWallet } from "@web3auth/solana-provider";
-import { Metaplex, keypairIdentity } from "@metaplex-foundation/js";
+// import { Metaplex, keypairIdentity } from "@metaplex-foundation/js";
 
 export default class SolanaRpc {
   private provider: IProvider;
@@ -49,7 +49,7 @@ export default class SolanaRpc {
   signMessage = async (): Promise<string> => {
     try {
       const solanaWallet = new SolanaWallet(this.provider);
-      const msg = Buffer.from("Test Signing Message ", "utf8");
+      const msg = Buffer.from("Test Signing Message ", "hex");
       const res = await solanaWallet.signMessage(msg);
       return res.toString();
     } catch (error) {
@@ -251,52 +251,52 @@ export default class SolanaRpc {
     }
   };
 
-  mintNFT = async (): Promise<string> => {
-    const solanaWallet = new SolanaWallet(this.provider);
-    const connectionConfig = await solanaWallet.request<string[], CustomChainConfig>({
-      method: "solana_provider_config",
-      params: [],
-    });
-    const pubKey = await solanaWallet.requestAccounts();
+  // mintNFT = async (): Promise<string> => {
+  //   const solanaWallet = new SolanaWallet(this.provider);
+  //   const connectionConfig = await solanaWallet.request<string[], CustomChainConfig>({
+  //     method: "solana_provider_config",
+  //     params: [],
+  //   });
+  //   const pubKey = await solanaWallet.requestAccounts();
 
-    const connection = new Connection(connectionConfig.rpcTarget);
-    const privateKey = await this.provider.request({
-      method: "solanaPrivateKey",
-    });
-    const keypair = Keypair.fromSecretKey(Buffer.from(privateKey as string, "hex"));
+  //   const connection = new Connection(connectionConfig.rpcTarget);
+  //   const privateKey = await this.provider.request({
+  //     method: "solanaPrivateKey",
+  //   });
+  //   const keypair = Keypair.fromSecretKey(Buffer.from(privateKey as string, "hex"));
 
-    const metaplex = Metaplex.make(connection)
-    .use(keypairIdentity(keypair));
+  //   const metaplex = Metaplex.make(connection)
+  //   .use(keypairIdentity(keypair));
 
-    const imageBlob = await fetch("../public/image.png").then((response) => response.blob());
-    const reader = new FileReader();
-    reader.readAsDataURL(imageBlob);
-    const metadataURI = await metaplex.nfts().uploadMetadata({
-      name: "Helius NFT",
-      description: "Helius NFT created in the SolanaDev 101 course",
+  //   const imageBlob = await fetch("../public/image.png").then((response) => response.blob());
+  //   const reader = new FileReader();
+  //   reader.readAsDataURL(imageBlob);
+  //   const metadataURI = await metaplex.nfts().uploadMetadata({
+  //     name: "Helius NFT",
+  //     description: "Helius NFT created in the SolanaDev 101 course",
   
-      // Image: await uploadIMG(imageName),
-      image: await new Promise<string>((resolve) => {
-        reader.onloadend = () => {
-          const base64data = reader.result?.toString().split(",")[1];
-          resolve(base64data as string);
-        };
-      }),
-      attributes: [
-        { trait_type: "Test", value: "Yes" },
-        { trait_type: "Logo", value: "Helius" },
-      ],
-    });
+  //     // Image: await uploadIMG(imageName),
+  //     image: await new Promise<string>((resolve) => {
+  //       reader.onloadend = () => {
+  //         const base64data = reader.result?.toString().split(",")[1];
+  //         resolve(base64data as string);
+  //       };
+  //     }),
+  //     attributes: [
+  //       { trait_type: "Test", value: "Yes" },
+  //       { trait_type: "Logo", value: "Helius" },
+  //     ],
+  //   });
 
-    const nft = await metaplex.nfts().create({
-      uri: metadataURI as any,
-      name: "Helius NFT",
-      sellerFeeBasisPoints: 500, // 5%
-      creators: [{ address: pubKey[0] as any, share: 100 }],
-    });
+  //   const nft = await metaplex.nfts().create({
+  //     uri: metadataURI as any,
+  //     name: "Helius NFT",
+  //     sellerFeeBasisPoints: 500, // 5%
+  //     creators: [{ address: pubKey[0] as any, share: 100 }],
+  //   });
 
-    return("NFT:"+ nft.mintAddress.toBase58());
-  };
+  //   return("NFT:"+ nft.mintAddress.toBase58());
+  // };
 
   getPrivateKey = async (): Promise<string> => {
     const privateKey = await this.provider.request({

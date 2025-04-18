@@ -15,12 +15,18 @@ const queryClient = new QueryClient();
 
 export default function Home() {
   return (
+    // IMP START - Setup Web3Auth Provider
     <Web3AuthProvider config={web3AuthContextConfig}>
+      {/* // IMP END - Setup Web3Auth Provider */}
+      {/*// IMP START - Setup Wagmi Provider*/}
       <QueryClientProvider client={queryClient}>
         <WagmiProvider>
           <App />
         </WagmiProvider>
       </QueryClientProvider>
+      {/*// IMP END - Setup Wagmi Provider*/}
+      {/*// IMP START - Setup Web3Auth Provider*/}
     </Web3AuthProvider>
+    // IMP END - Setup Web3Auth Provider
   );
 }

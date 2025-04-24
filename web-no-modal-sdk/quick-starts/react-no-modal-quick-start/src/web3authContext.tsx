@@ -11,11 +11,6 @@ const web3AuthOptions: Web3AuthNoModalOptions = {
   clientId,
   web3AuthNetwork: WEB3AUTH_NETWORK.SAPPHIRE_MAINNET,
   authBuildEnv: "testing",
-  connectors: [authConnector({
-    loginSettings: {
-      mfaLevel: MFA_LEVELS.MANDATORY,
-    }
-  })],
 };
 // IMP END - Instantiate SDK
 

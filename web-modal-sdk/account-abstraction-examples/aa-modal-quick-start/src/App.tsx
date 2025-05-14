@@ -6,16 +6,12 @@ import { Balance } from "./components/Balance";
 
 function App() {
   const { connect, isConnected, connectorName } = useWeb3AuthConnect();
-  // IMP START - Logout
   const { disconnect } = useWeb3AuthDisconnect();
-  // IMP END - Logout
   const { userInfo } = useWeb3AuthUser();
   const { address } = useAccount();
 
   const login = async () => {
-    // IMP START - Login
     await connect();
-    // IMP END - Login
   };
 
   function uiConsole(...args: any[]): void {
@@ -59,7 +55,7 @@ function App() {
             <a target="_blank" href="https://web3auth.io/docs/sdk/pnp/web/no-modal" rel="noreferrer">
               Web3Auth{" "}
             </a>
-            & React Account Abstraction Quick Start
+            & React Modal AA Quick Start
           </h1>
 
           <div className="grid">{isConnected ? loggedInView : unloggedInView}</div>

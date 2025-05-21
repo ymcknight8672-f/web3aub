@@ -13,7 +13,6 @@ const web3AuthContextConfig: Web3AuthContextConfig = {
     clientId,
     web3AuthNetwork: WEB3AUTH_NETWORK.SAPPHIRE_MAINNET,
     authBuildEnv: "testing",
-    multiInjectedProviderDiscovery: false,
     modalConfig: {
       connectors: {
         [WALLET_CONNECTORS.AUTH]: {
